@@ -1,0 +1,654 @@
+{
+  "schemaVersion": 1,
+  "id": "eclipse-plugin-compatibility-tv-pi-4-model-b-rev-1-95d3d186",
+  "title": "Pi 4 Model B Rev 1.2 Compatibility",
+  "developer": "Eclipse",
+  "type": "plugin",
+  "version": "0.1",
+  "pluginType": "compatibility",
+  "compatibilityType": "tv",
+  "entryPoint": {
+    "handler": "compatibility"
+  },
+  "icons": [
+    {
+      "iconName": "TV Compatibility",
+      "path": "icon0.png"
+    }
+  ],
+  "colours": [
+    {
+      "colourName": "Graphite",
+      "hex": "#4A505C"
+    }
+  ],
+  "customisation": {
+    "title": false,
+    "colour": false
+  },
+  "capabilities": {
+    "liveThumbnail": false,
+    "nowPlaying": false
+  },
+  "compatibility": {
+    "device": {
+      "model": "Pi 4 Model B Rev 1.2",
+      "product": "lineage_rpi4_tv",
+      "sdk": 37
+    },
+    "sharedDigitalTuner": false,
+    "capabilities": {
+      "display": {
+        "nativeSize": [
+          1920,
+          1080
+        ],
+        "appModes": [
+          {
+            "width": 1920,
+            "height": 1080,
+            "refreshHz": 60
+          },
+          {
+            "width": 1920,
+            "height": 1080,
+            "refreshHz": 59.940205
+          },
+          {
+            "width": 1920,
+            "height": 1080,
+            "refreshHz": 29.999998
+          },
+          {
+            "width": 1920,
+            "height": 1080,
+            "refreshHz": 29.9701
+          },
+          {
+            "width": 1920,
+            "height": 1080,
+            "refreshHz": 50
+          },
+          {
+            "width": 1920,
+            "height": 1080,
+            "refreshHz": 25
+          },
+          {
+            "width": 1920,
+            "height": 1080,
+            "refreshHz": 24
+          },
+          {
+            "width": 1920,
+            "height": 1080,
+            "refreshHz": 23.976082
+          }
+        ],
+        "panelHdrTypes": [],
+        "backlight": {
+          "backend": null,
+          "notes": "No picture_backlight setting from 0 to 100 was found; Eclipse uses Android brightness"
+        },
+        "observedPassthroughInputTypes": [],
+        "adbDisplayReportAvailable": true
+      },
+      "sound": {
+        "builtInSpeakers": [],
+        "decoderMimeTypes": [
+          "audio\/3gpp",
+          "audio\/ac3",
+          "audio\/alac",
+          "audio\/amr-wb",
+          "audio\/flac",
+          "audio\/g711-alaw",
+          "audio\/g711-mlaw",
+          "audio\/iamf",
+          "audio\/mp4a-latm",
+          "audio\/mpeg",
+          "audio\/mpeg-L2",
+          "audio\/opus",
+          "audio\/raw",
+          "audio\/vorbis"
+        ],
+        "advertisedPolicyFormats": [],
+        "policyFormatsArePlaybackVerification": false,
+        "earcPolicyPresent": false
+      },
+      "os": {
+        "sdk": 37,
+        "release": "17",
+        "firmwareBuild": "CP2A.260605.016 dev-keys",
+        "securityPatch": "2026-11-01",
+        "manufacturer": "Raspberry",
+        "board": "bcm2711",
+        "supportedAbis": [
+          "arm64-v8a"
+        ]
+      },
+      "remote": {
+        "reportedKeyPresence": [
+          {
+            "code": 19,
+            "present": true
+          },
+          {
+            "code": 20,
+            "present": true
+          },
+          {
+            "code": 21,
+            "present": true
+          },
+          {
+            "code": 22,
+            "present": true
+          },
+          {
+            "code": 23,
+            "present": true
+          },
+          {
+            "code": 4,
+            "present": true
+          },
+          {
+            "code": 3,
+            "present": true
+          },
+          {
+            "code": 176,
+            "present": false
+          },
+          {
+            "code": 83,
+            "present": true
+          },
+          {
+            "code": 178,
+            "present": false
+          },
+          {
+            "code": 24,
+            "present": true
+          },
+          {
+            "code": 25,
+            "present": true
+          }
+        ],
+        "keyDelivery": "unknown; key presence does not prove Eclipse receives it",
+        "inputReportAvailable": true
+      },
+      "buffers": {
+        "videoDecoderMimeTypes": [
+          "video\/3gpp",
+          "video\/apv",
+          "video\/av01",
+          "video\/avc",
+          "video\/hevc",
+          "video\/mp4v-es",
+          "video\/mpeg2",
+          "video\/x-vnd.on2.vp8",
+          "video\/x-vnd.on2.vp9"
+        ],
+        "reportedHardwareDecoderLimits": [
+          {
+            "mime": "video\/avc",
+            "maxInstances": 8,
+            "maxWidth": 4096,
+            "maxHeight": 4096,
+            "maxFrameRate": 960,
+            "colorFormats": [
+              2130708361,
+              2135033992,
+              19,
+              21,
+              20,
+              39
+            ],
+            "profileLevels": [
+              {
+                "profile": 1,
+                "level": 65536
+              },
+              {
+                "profile": 65536,
+                "level": 65536
+              },
+              {
+                "profile": 2,
+                "level": 65536
+              },
+              {
+                "profile": 8,
+                "level": 65536
+              },
+              {
+                "profile": 524288,
+                "level": 65536
+              }
+            ]
+          },
+          {
+            "mime": "video\/av01",
+            "maxInstances": 32,
+            "maxWidth": 2048,
+            "maxHeight": 2048,
+            "maxFrameRate": 960,
+            "colorFormats": [
+              2130708361,
+              2135033992,
+              19,
+              21,
+              20,
+              39
+            ],
+            "profileLevels": [
+              {
+                "profile": 1,
+                "level": 32768
+              },
+              {
+                "profile": 2,
+                "level": 32768
+              }
+            ]
+          },
+          {
+            "mime": "video\/av01",
+            "maxInstances": 32,
+            "maxWidth": 2048,
+            "maxHeight": 2048,
+            "maxFrameRate": 960,
+            "colorFormats": [
+              2130708361,
+              2135033992,
+              19,
+              21,
+              20,
+              39
+            ],
+            "profileLevels": [
+              {
+                "profile": 1,
+                "level": 32768
+              },
+              {
+                "profile": 2,
+                "level": 32768
+              }
+            ]
+          },
+          {
+            "mime": "video\/3gpp",
+            "maxInstances": 32,
+            "maxWidth": 176,
+            "maxHeight": 144,
+            "maxFrameRate": 15,
+            "colorFormats": [
+              2130708361,
+              2135033992,
+              19,
+              21,
+              20,
+              39
+            ],
+            "profileLevels": []
+          },
+          {
+            "mime": "video\/3gpp",
+            "maxInstances": 32,
+            "maxWidth": 176,
+            "maxHeight": 144,
+            "maxFrameRate": 15,
+            "colorFormats": [
+              2130708361,
+              2135033992,
+              19,
+              21,
+              20,
+              39
+            ],
+            "profileLevels": []
+          },
+          {
+            "mime": "video\/avc",
+            "maxInstances": 32,
+            "maxWidth": 4080,
+            "maxHeight": 4080,
+            "maxFrameRate": 960,
+            "colorFormats": [
+              2130708361,
+              2135033992,
+              19,
+              21,
+              20,
+              39
+            ],
+            "profileLevels": [
+              {
+                "profile": 65536,
+                "level": 65536
+              },
+              {
+                "profile": 1,
+                "level": 65536
+              },
+              {
+                "profile": 2,
+                "level": 65536
+              },
+              {
+                "profile": 524288,
+                "level": 65536
+              },
+              {
+                "profile": 8,
+                "level": 65536
+              }
+            ]
+          },
+          {
+            "mime": "video\/avc",
+            "maxInstances": 32,
+            "maxWidth": 4080,
+            "maxHeight": 4080,
+            "maxFrameRate": 960,
+            "colorFormats": [
+              2130708361,
+              2135033992,
+              19,
+              21,
+              20,
+              39
+            ],
+            "profileLevels": [
+              {
+                "profile": 65536,
+                "level": 65536
+              },
+              {
+                "profile": 1,
+                "level": 65536
+              },
+              {
+                "profile": 2,
+                "level": 65536
+              },
+              {
+                "profile": 524288,
+                "level": 65536
+              },
+              {
+                "profile": 8,
+                "level": 65536
+              }
+            ]
+          },
+          {
+            "mime": "video\/hevc",
+            "maxInstances": 32,
+            "maxWidth": 4096,
+            "maxHeight": 4096,
+            "maxFrameRate": 960,
+            "colorFormats": [
+              2130708361,
+              2135033992,
+              19,
+              21,
+              20,
+              39
+            ],
+            "profileLevels": [
+              {
+                "profile": 1,
+                "level": 524288
+              },
+              {
+                "profile": 2,
+                "level": 524288
+              },
+              {
+                "profile": 4,
+                "level": 524288
+              }
+            ]
+          },
+          {
+            "mime": "video\/hevc",
+            "maxInstances": 32,
+            "maxWidth": 4096,
+            "maxHeight": 4096,
+            "maxFrameRate": 960,
+            "colorFormats": [
+              2130708361,
+              2135033992,
+              19,
+              21,
+              20,
+              39
+            ],
+            "profileLevels": [
+              {
+                "profile": 1,
+                "level": 524288
+              },
+              {
+                "profile": 2,
+                "level": 524288
+              },
+              {
+                "profile": 4,
+                "level": 524288
+              }
+            ]
+          },
+          {
+            "mime": "video\/mpeg2",
+            "maxInstances": 32,
+            "maxWidth": 1920,
+            "maxHeight": 1088,
+            "maxFrameRate": 60,
+            "colorFormats": [
+              2130708361,
+              2135033992,
+              19,
+              21,
+              20,
+              39
+            ],
+            "profileLevels": [
+              {
+                "profile": 0,
+                "level": 3
+              },
+              {
+                "profile": 1,
+                "level": 3
+              }
+            ]
+          },
+          {
+            "mime": "video\/mpeg2",
+            "maxInstances": 32,
+            "maxWidth": 1920,
+            "maxHeight": 1088,
+            "maxFrameRate": 60,
+            "colorFormats": [
+              2130708361,
+              2135033992,
+              19,
+              21,
+              20,
+              39
+            ],
+            "profileLevels": [
+              {
+                "profile": 0,
+                "level": 3
+              },
+              {
+                "profile": 1,
+                "level": 3
+              }
+            ]
+          },
+          {
+            "mime": "video\/mp4v-es",
+            "maxInstances": 32,
+            "maxWidth": 176,
+            "maxHeight": 144,
+            "maxFrameRate": 15,
+            "colorFormats": [
+              2130708361,
+              2135033992,
+              19,
+              21,
+              20,
+              39
+            ],
+            "profileLevels": []
+          },
+          {
+            "mime": "video\/mp4v-es",
+            "maxInstances": 32,
+            "maxWidth": 176,
+            "maxHeight": 144,
+            "maxFrameRate": 15,
+            "colorFormats": [
+              2130708361,
+              2135033992,
+              19,
+              21,
+              20,
+              39
+            ],
+            "profileLevels": []
+          },
+          {
+            "mime": "video\/x-vnd.on2.vp8",
+            "maxInstances": 32,
+            "maxWidth": 2048,
+            "maxHeight": 2048,
+            "maxFrameRate": 960,
+            "colorFormats": [
+              2130708361,
+              2135033992,
+              19,
+              21,
+              20,
+              39
+            ],
+            "profileLevels": [
+              {
+                "profile": 1,
+                "level": 1
+              }
+            ]
+          },
+          {
+            "mime": "video\/x-vnd.on2.vp8",
+            "maxInstances": 32,
+            "maxWidth": 2048,
+            "maxHeight": 2048,
+            "maxFrameRate": 960,
+            "colorFormats": [
+              2130708361,
+              2135033992,
+              19,
+              21,
+              20,
+              39
+            ],
+            "profileLevels": [
+              {
+                "profile": 1,
+                "level": 1
+              }
+            ]
+          },
+          {
+            "mime": "video\/x-vnd.on2.vp9",
+            "maxInstances": 32,
+            "maxWidth": 2048,
+            "maxHeight": 2048,
+            "maxFrameRate": 960,
+            "colorFormats": [
+              2130708361,
+              2135033992,
+              19,
+              21,
+              20,
+              39
+            ],
+            "profileLevels": [
+              {
+                "profile": 1,
+                "level": 256
+              },
+              {
+                "profile": 4,
+                "level": 256
+              },
+              {
+                "profile": 4096,
+                "level": 256
+              }
+            ]
+          },
+          {
+            "mime": "video\/x-vnd.on2.vp9",
+            "maxInstances": 32,
+            "maxWidth": 2048,
+            "maxHeight": 2048,
+            "maxFrameRate": 960,
+            "colorFormats": [
+              2130708361,
+              2135033992,
+              19,
+              21,
+              20,
+              39
+            ],
+            "profileLevels": [
+              {
+                "profile": 1,
+                "level": 256
+              },
+              {
+                "profile": 4,
+                "level": 256
+              },
+              {
+                "profile": 4096,
+                "level": 256
+              }
+            ]
+          }
+        ],
+        "simultaneousTvInputScalers": null,
+        "hdmiSnapshotCapture": "unknown; requires a consented test with non-protected content",
+        "hdrUiOutput": null,
+        "observedInterfaceOutput": {
+          "size": [
+            1920,
+            1080
+          ],
+          "hdr": false,
+          "displayRefreshHz": 60
+        }
+      },
+      "verification": {
+        "method": "Android APIs and read-only local ADB",
+        "rawDiagnosticsIncluded": false,
+        "connectedReceiverAudioSupport": "not model capability",
+        "decoderLimits": "reported limits; simultaneous decode and maximum dimensions\/rate require validation",
+        "unavailableProbes": [
+          "COMPOSITOR: local ADB unavailable or not authorized",
+          "UI_PRESENTATION: no usable layer timing samples; measured frame rate is unknown"
+        ]
+      }
+    }
+  }
+}
