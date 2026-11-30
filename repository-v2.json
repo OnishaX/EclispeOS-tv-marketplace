@@ -215,6 +215,17 @@
         "sdk": 30
       },
       "version": "0.2"
+    },
+    {
+      "id": "eclipse-plugin-compatibility-tv-pi-4-model-b-rev-1-95d3d186",
+      "title": "Pi 4 Model B Rev 1.2 Compatibility",
+      "type": "plugin",
+      "device": {
+        "model": "Pi 4 Model B Rev 1.2",
+        "product": "lineage_rpi4_tv",
+        "sdk": 37
+      },
+      "version": "0.1"
     }
   ]
 }
