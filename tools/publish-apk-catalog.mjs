@@ -140,7 +140,7 @@ for (const entry of entries) {
       url,
       sha256, size: bytes.length } });
 }
-if (catalog.length !== 46 || new Set(catalog.map(it => it.apk.packageName)).size !== 46) throw new Error('Expected 46 unique APKs.');
+if (catalog.length !== 10 || new Set(catalog.map(it => it.apk.packageName)).size !== 10) throw new Error('Expected 10 unique APKs.');
 const text = JSON.stringify({ schemaVersion: 2, bundles: catalog }) + '\n';
 if (Buffer.byteLength(text) > 32 * 1024) throw new Error('APK catalog exceeds the launcher download limit.');
 writeFileSync(resolve(repo, 'repository-v3.json'), text);

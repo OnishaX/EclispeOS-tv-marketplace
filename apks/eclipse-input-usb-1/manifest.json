@@ -1,11 +1,11 @@
 {
   "schemaVersion": 1,
-  "minimumHostVersionCode": 15,
+  "minimumHostVersionCode": 20,
   "id": "eclipse-input-usb-1",
   "title": "USB 1",
   "developer": "Eclipse",
   "type": "input",
-  "version": "0.2.0",
+  "version": "1.6",
   "entryPoint": {
     "handler": "usb1"
   },

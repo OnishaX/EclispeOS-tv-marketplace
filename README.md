@@ -1,6 +1,14 @@
 # EclispeOS-tv-marketplace
 Official Marketplace repo for EclipseOS (TV)
 
+## Eclipse 1.6
+
+Update the [Eclipse launcher](https://github.com/OnishaX/Eclipse-TV/releases/tag/v1.6)
+first, then refresh this catalog and update installed apps. The six companion apps
+and four USB browser APKs are version 1.6. Music, Movies, Shows and Marketplace
+support current-app Mic / Search. The matching keyboard is bundled in the
+launcher and also available as a release download.
+
 ## Catalog and artwork
 
 `repository-v2.json` is the active non-APK bundle/plugin catalog. Each entry identifies a runtime

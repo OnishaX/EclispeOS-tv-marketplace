@@ -4,7 +4,7 @@
   "title": "Compatibility profiler",
   "developer": "Eclipse",
   "type": "app",
-  "version": "0.1.0",
+  "version": "1.6",
   "entryPoint": {
     "handler": "compatibility-profiler"
   },
@@ -32,5 +32,5 @@
   "configuration": {
     "githubClientId": "Ov23libhhEPE1ROxbkuA"
   },
-  "minimumHostVersionCode": 15
+  "minimumHostVersionCode": 20
 }
