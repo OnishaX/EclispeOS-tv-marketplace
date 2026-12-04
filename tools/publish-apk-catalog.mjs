@@ -53,25 +53,15 @@ const entries = [
   module: `${module}-app`, id: `eclipse-app-${slug}`, title, type: 'app',
   apk: `${module}-app/build/outputs/apk/release/${module}-app-release.apk`,
 }));
-const types = {
-  hdmi: 'HDMI', composite: 'Composite', component: 'Component', antenna: 'Antenna',
-  cable: 'Cable', satellite: 'Satellite', usb: 'USB', cassette: 'Cassette', vinyl: 'Vinyl',
-  vhs: 'VHS', cd: 'CD', dvd: 'DVD', bluray: 'Blu-ray',
-};
-for (const [type, title] of Object.entries(types)) {
-  const count = ['vhs', 'cd', 'dvd', 'bluray'].includes(type) ? 1 : 4;
-  for (let number = 1; number <= count; number++) {
-    const bare = ['composite', 'antenna', 'cable', 'satellite', 'cassette', 'vinyl', 'vhs', 'cd', 'dvd', 'bluray'].includes(type);
-    const first = `eclipse-input-${type}${bare ? '' : '-1'}`;
-    entries.push({
-      id: `eclipse-input-${type}${number === 1 && bare ? '' : `-${number}`}`,
-      title: count === 1 ? title : `${title} ${number}`, type: 'input', first,
-      key: `${type}${number === 1 && bare ? '' : number}`, handler: type === 'hdmi' ? 'hdmi' : `${type}${number === 1 && bare ? '' : number}`,
-      icon: type === 'usb' ? 'ic_input_usb' : `ic_${type}`, live: type !== 'usb',
-      apk: `input-app/build/outputs/apk/${type}${number}/release/input-app-${type}${number}-release.apk`,
-      packageName: `com.example.eclipse.input.${type}${number}`,
-    });
-  }
+for (let number = 1; number <= 4; number++) {
+  entries.push({
+    id: `eclipse-input-usb-${number}`,
+    title: `USB ${number}`, type: 'input', first: 'eclipse-input-usb-1',
+    key: `usb${number}`, handler: `usb${number}`,
+    icon: 'ic_input_usb', live: false,
+    apk: `input-app/build/outputs/apk/usb${number}/release/input-app-usb${number}-release.apk`,
+    packageName: `com.example.eclipse.input.usb${number}`,
+  });
 }
 const catalog = [];
 for (const entry of entries) {

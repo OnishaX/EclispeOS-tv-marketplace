@@ -12,7 +12,7 @@ old-ID/APK-replaced bundle folders have been removed.
 
 Launchers merge `repository-v3.json` with the non-APK catalog at the same
 40-character Git revision. The schema-2 overlay contains six standalone apps and
-forty fixed input slots. Each APK lives alongside its listing manifest and icon:
+four USB storage-browser slots. Each APK lives alongside its listing manifest and icon:
 
 ```text
 apks/<id>/
@@ -24,8 +24,16 @@ apks/<id>/
 
 `repository-v3.json` records each APK's package, version, byte size and SHA-256.
 The `app.apk` file is identical to its corresponding GitHub Release asset.
-Use these folders for standalone apps and inputs. Only active non-APK features
+Use these folders for standalone apps and USB inputs. Only active non-APK features
 remain under `bundles/`, including compatibility profiles published by the profiler.
+
+Hardware inputs (HDMI, Composite, Component, Antenna, Cable, Satellite and mapped
+device inputs) are built into Eclipse again. Updated launchers supply their
+listings locally, preserve existing tile keys and mappings, and zoom the input's
+tile fullscreen without launching an APK. They are no longer advertised in the
+APK catalog or produced by the APK publisher. Existing hardware APK folders and
+release assets are retained for pinned older catalogs; no installed APK is removed.
+USB remains a standalone browser with its existing storage permissions.
 
 APK binaries are also retained as **GitHub Release assets**. Existing installers
 continue downloading those assets, so this layout change needs no launcher update. Each
@@ -86,7 +94,7 @@ gh release create RELEASE_TAG /path/to/assets/*.apk --repo OnishaX/EclispeOS-tv-
 Upload and verify all assets **before** committing the generated APK catalog.
 Never replace a release asset referenced by a published catalog; publish a new
 tag and update its checksums instead. The extra launcher APK is a manual host
-update, never an uninstallable marketplace entry. The publisher checks all 46
+update, never an uninstallable marketplace entry. The publisher checks all ten
 APK identities/signatures and the overlay's exact 32 KiB limit. It also writes
 each `app.apk` beside its manifest and enforces GitHub's 100 MiB per-file limit.
 
