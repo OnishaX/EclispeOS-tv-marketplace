@@ -70,7 +70,7 @@ for (const entry of entries) {
   const expected = entry.packageName ?? `com.example.eclipse.${entry.module.replace('-app', '')}`;
   if (packageName !== expected) throw new Error(`APK package mismatch: ${apk}`);
   const bytes = readFileSync(apk);
-  if (bytes.length > 200 * 1024 * 1024) throw new Error(`APK exceeds the launcher download limit: ${apk}`);
+  if (bytes.length > 100 * 1024 * 1024) throw new Error(`APK exceeds GitHub's 100 MiB repository file limit: ${apk}`);
   const sha256 = createHash('sha256').update(bytes).digest('hex');
   const filename = `${packageName}-v${code}.apk`;
   mkdirSync(output, { recursive: true });
@@ -97,6 +97,7 @@ for (const entry of entries) {
   ]);
   if (!sourceIcon) throw new Error(`Missing original icon for ${entry.id}: ${iconPath}`);
   mkdirSync(target, { recursive: true });
+  copyFileSync(apk, resolve(target, 'app.apk'));
   if (sourceIcon.endsWith('.png')) {
     copyFileSync(sourceIcon, resolve(target, 'icon0.png'));
   } else {

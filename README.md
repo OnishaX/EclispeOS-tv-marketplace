@@ -12,11 +12,24 @@ old bundle IDs remain available.
 
 New launchers merge `repository-v3.json` over the legacy catalog at the same
 40-character Git revision. The schema-2 overlay contains six standalone apps and
-forty fixed input slots. Listing metadata and PNG icons live under `apks/<id>/`;
+forty fixed input slots. Each APK lives alongside its listing manifest and icon:
+
+```text
+apks/<id>/
+  app.apk
+  manifest.json
+  icon0.png
+  marketplace/marketplace-manifest.json
+```
+
+`repository-v3.json` records each APK's package, version, byte size and SHA-256.
+The `app.apk` file is identical to its corresponding GitHub Release asset.
+Use these folders for standalone apps and inputs;
 legacy `bundles/` files and catalogs are unchanged, including compatibility
 profiles published by the profiler.
 
-APK binaries are **GitHub Release assets**, not files committed to Git. Each
+APK binaries are also retained as **GitHub Release assets**. Existing installers
+continue downloading those assets, so this layout change needs no launcher update. Each
 overlay entry declares an allowlisted `packageName`, numeric `versionCode`,
 `minimumHostVersionCode`, official release `url`, exact byte `size` and `sha256`.
 The launcher streams bounded HTTPS downloads, validates size and SHA-256, then
@@ -30,6 +43,16 @@ may delete the removed app's own data. Old bundle fallbacks are not retired yet.
 Plugins and legacy-only apps retain their bundle install behavior.
 After upgrading Eclipse, use **Refresh catalog** if an older cached revision remains.
 
+### Why the bundles remain
+
+All 40 `bundles/` folders are still referenced by `repository.json` or
+`repository-v2.json`. Current launchers merge the latter for connection plugins,
+TV compatibility profiles and legacy-only apps; older launchers also use its
+app/input bundles. An APK counterpart does not make its legacy folder unused.
+Do not delete those folders or catalogs until their consumers are migrated.
+
+### Publishing APKs
+
 Build the signed launcher, six companion modules and `:input-app:assembleRelease`,
 then prepare assets and metadata with Node.js, ImageMagick and Android build tools:
 
@@ -42,7 +65,8 @@ Upload and verify all assets **before** committing the generated APK catalog.
 Never replace a release asset referenced by a published catalog; publish a new
 tag and update its checksums instead. The extra launcher APK is a manual host
 update, never an uninstallable marketplace entry. The publisher checks all 46
-APK identities/signatures and the overlay's exact 32 KiB limit.
+APK identities/signatures and the overlay's exact 32 KiB limit. It also writes
+each `app.apk` beside its manifest and enforces GitHub's 100 MiB per-file limit.
 
 Eclipse 1.1 resolves the catalog revision through GitHub's small
 `git/ref/heads/main` response, not full commit details and file patches.
