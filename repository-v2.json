@@ -3,6 +3,7 @@
   "bundles": [
     {
       "id": "eclipse-app-airplay",
+      "color": "#3D4F8F",
       "title": "AirPlay",
       "type": "app",
       "featured": true,
@@ -10,6 +11,7 @@
     },
     {
       "id": "eclipse-app-google-cast",
+      "color": "#2F7D3E",
       "title": "Google Cast",
       "type": "app",
       "featured": true,
@@ -17,6 +19,7 @@
     },
     {
       "id": "eclipse-plugin-compatibility-tv-jvc-g24",
+      "color": "#4A505C",
       "title": "JVC G24 TV Compatibility",
       "type": "plugin",
       "device": {
@@ -28,6 +31,7 @@
     },
     {
       "id": "eclipse-plugin-connection-jellyfin",
+      "color": "#00A4DC",
       "title": "Jellyfin",
       "type": "plugin",
       "featured": true,
@@ -35,6 +39,7 @@
     },
     {
       "id": "eclipse-plugin-connection-navidrome",
+      "color": "#0084FF",
       "title": "Navidrome",
       "type": "plugin",
       "featured": true,
@@ -42,6 +47,7 @@
     },
     {
       "id": "eclipse-plugin-compatibility-tv-sdk-google-atv64-a-c8d40ee6",
+      "color": "#4A505C",
       "title": "sdk_google_atv64_arm64 Compatibility",
       "type": "plugin",
       "device": {
@@ -53,6 +59,7 @@
     },
     {
       "id": "eclipse-plugin-compatibility-tv-jvc-4k-smart-tv-nz-4f419320",
+      "color": "#4A505C",
       "title": "JVC 4K Smart TV NZ Compatibility",
       "type": "plugin",
       "device": {
@@ -64,6 +71,7 @@
     },
     {
       "id": "eclipse-plugin-compatibility-tv-pi-4-model-b-rev-1-95d3d186",
+      "color": "#4A505C",
       "title": "Pi 4 Model B Rev 1.2 Compatibility",
       "type": "plugin",
       "device": {

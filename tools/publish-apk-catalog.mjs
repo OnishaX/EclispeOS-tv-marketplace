@@ -27,6 +27,20 @@ const hostVersion = Number(host[1]);
 mkdirSync(output, { recursive: true });
 copyFileSync(hostApk, resolve(output, `eclipse-launcher-v${hostVersion}.apk`));
 const json = path => JSON.parse(readFileSync(path, 'utf8'));
+const previous = existsSync(resolve(repo, 'repository-v3.json'))
+  ? new Map(json(resolve(repo, 'repository-v3.json')).bundles.map(entry => [entry.id, entry])) : new Map();
+const releaseDates = new Map();
+const publishedAt = url => {
+  const release = new URL(url).pathname.split('/')[5];
+  if (!release || !/^[A-Za-z0-9._-]+$/.test(release)) throw new Error(`Invalid previous APK release: ${url}`);
+  if (!releaseDates.has(release)) {
+    const date = Date.parse(execFileSync('gh', ['api',
+      `repos/OnishaX/EclispeOS-tv-marketplace/releases/tags/${release}`, '--jq', '.published_at'], { encoding: 'utf8' }).trim());
+    if (!Number.isFinite(date) || date <= 0) throw new Error(`Missing publication date for ${release}`);
+    releaseDates.set(release, date);
+  }
+  return releaseDates.get(release);
+};
 const firstExisting = paths => paths.find(existsSync);
 const save = (path, data) => {
   mkdirSync(dirname(path), { recursive: true });
@@ -72,6 +86,12 @@ for (const entry of entries) {
   const bytes = readFileSync(apk);
   if (bytes.length > 100 * 1024 * 1024) throw new Error(`APK exceeds GitHub's 100 MiB repository file limit: ${apk}`);
   const sha256 = createHash('sha256').update(bytes).digest('hex');
+  const prior = previous.get(entry.id);
+  const unchanged = prior?.apk.sha256 === sha256;
+  const minimumHostVersionCode = unchanged ? prior.apk.minimumHostVersionCode : hostVersion;
+  const updatedAt = unchanged ? prior.updatedAt ?? publishedAt(prior.apk.url) : Date.now();
+  const url = unchanged ? prior.apk.url
+    : `https://github.com/OnishaX/EclispeOS-tv-marketplace/releases/download/${tag}/${packageName}-v${code}.apk`;
   const filename = `${packageName}-v${code}.apk`;
   mkdirSync(output, { recursive: true });
   copyFileSync(apk, resolve(output, filename));
@@ -113,7 +133,7 @@ for (const entry of entries) {
   manifest.title = entry.title;
   manifest.type = entry.type;
   manifest.version = version;
-  manifest.minimumHostVersionCode = hostVersion;
+  manifest.minimumHostVersionCode = minimumHostVersionCode;
   manifest.icons[0].path = 'icon0.png';
   if (entry.handler) manifest.entryPoint.handler = entry.handler;
   save(resolve(target, 'manifest.json'), manifest);
@@ -125,8 +145,9 @@ for (const entry of entries) {
   save(resolve(target, 'marketplace/marketplace-manifest.json'), details);
   catalog.push({ id: entry.id, title: entry.title, type: entry.type,
     featured: entry.type === 'app' || entry.id === 'eclipse-input-hdmi-1', version,
-    apk: { packageName, versionCode: Number(code), minimumHostVersionCode: hostVersion,
-      url: `https://github.com/OnishaX/EclispeOS-tv-marketplace/releases/download/${tag}/${filename}`,
+    color: manifest.colours[0].hex, updatedAt,
+    apk: { packageName, versionCode: Number(code), minimumHostVersionCode,
+      url,
       sha256, size: bytes.length } });
 }
 if (catalog.length !== 46 || new Set(catalog.map(it => it.apk.packageName)).size !== 46) throw new Error('Expected 46 unique APKs.');

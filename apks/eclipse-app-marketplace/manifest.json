@@ -4,7 +4,7 @@
   "title": "Marketplace",
   "developer": "Eclipse",
   "type": "app",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "entryPoint": {
     "handler": "marketplace"
   },
@@ -29,5 +29,5 @@
     "nowPlaying": true
   },
   "settings": [],
-  "minimumHostVersionCode": 15
+  "minimumHostVersionCode": 16
 }

@@ -42,6 +42,22 @@ may delete the removed app's own data. Old bundle fallbacks are not retired yet.
 Plugins and apps without APK replacements retain their bundle install behavior.
 After upgrading Eclipse, use **Refresh catalog** if an older cached revision remains.
 
+### Discovery pages (Eclipse 1.5.7 / host version 16)
+
+Both marketplaces offer **New** and **Suggested** artwork shelves alongside the complete
+Apps, Inputs and Plugins lists. Optional listing `color` (`#RRGGBB`) is the original
+first manifest colour; `updatedAt` is the publication/update time in positive Unix
+milliseconds. New includes dated listings from the last 30 days, newest first.
+Missing or future dates never make an item appear new. Suggested uses curated apps,
+first-slot inputs and featured library plugins, not usage tracking.
+
+The APK publisher preserves dates, release URLs and minimum host versions for unchanged
+APK bytes. It backfills older APK dates from their actual GitHub Release publication
+using the authenticated `gh` CLI. Changed APKs get a new publication date, release URL
+and minimum host version. Include a truthful `updatedAt` when publishing a non-APK
+bundle update to surface it in New. Shelf metadata is optional and compatible with
+older catalog readers.
+
 ### Remaining bundles
 
 The 32 obsolete bundle folders are retired rather than kept for older clients.
