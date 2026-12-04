@@ -33,7 +33,7 @@ overlay entry declares an allowlisted `packageName`, numeric `versionCode`,
 `minimumHostVersionCode`, official release `url`, exact byte `size` and `sha256`.
 The launcher streams bounded HTTPS downloads, validates size and SHA-256, then
 checks the APK package, version and certificate against its own signing key.
-Both built-in and standalone marketplaces use the same protected Android
+The Marketplace APK uses the launcher's protected Android
 installation/uninstallation broker and normal system confirmation screens.
 APK operations require a signed-in Eclipse profile and affect every Eclipse
 profile on that Android user. Cancelling leaves the installed package unchanged.
@@ -44,8 +44,14 @@ After upgrading Eclipse, use **Refresh catalog** if an older cached revision rem
 
 ### Discovery pages (Eclipse 1.5.7 / host version 16)
 
-Both marketplaces offer **New** and **Suggested** artwork shelves alongside the complete
-Apps, Inputs and Plugins lists. Optional listing `color` (`#RRGGBB`) is the original
+Marketplace offers **New** and **Suggested** artwork shelves alongside the complete
+Apps, Inputs, Plugins and Compatibility lists. From Eclipse 1.5.8 / Marketplace 0.3.1,
+apps and inputs use 16:9 cards and plugins use squares. Compatibility profiles have
+their own category and dated New shelf, never mixing with ordinary plugins or
+Suggested. Only the installed Marketplace APK appears in the launcher; there is
+no built-in Marketplace tile fallback. The launcher's catalog and installer services
+are retained.
+Optional listing `color` (`#RRGGBB`) is the original
 first manifest colour; `updatedAt` is the publication/update time in positive Unix
 milliseconds. New includes dated listings from the last 30 days, newest first.
 Missing or future dates never make an item appear new. Suggested uses curated apps,
