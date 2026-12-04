@@ -1,0 +1,33 @@
+{
+  "schemaVersion": 1,
+  "developer": "Eclipse",
+  "type": "input",
+  "entryPoint": {
+    "handler": "cassette3"
+  },
+  "icons": [
+    {
+      "iconName": "Cassette 3",
+      "path": "icon0.png"
+    }
+  ],
+  "colours": [
+    {
+      "colourName": "Graphite",
+      "hex": "#4A505C"
+    }
+  ],
+  "customisation": {
+    "title": true,
+    "colour": true
+  },
+  "capabilities": {
+    "liveThumbnail": true,
+    "nowPlaying": false
+  },
+  "settings": [],
+  "id": "eclipse-input-cassette-3",
+  "title": "Cassette 3",
+  "version": "0.2.0",
+  "minimumHostVersionCode": 14
+}

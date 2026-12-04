@@ -1,0 +1,39 @@
+{
+  "schemaVersion": 1,
+  "id": "eclipse-input-satellite-3",
+  "title": "Satellite 3",
+  "developer": "Eclipse",
+  "type": "input",
+  "version": "0.2.0",
+  "entryPoint": {
+    "handler": "satellite3"
+  },
+  "icons": [
+    {
+      "iconName": "Satellite",
+      "path": "icon0.png"
+    }
+  ],
+  "colours": [
+    {
+      "colourName": "Old Gold",
+      "hex": "#8F761E"
+    }
+  ],
+  "customisation": {
+    "title": true,
+    "colour": true
+  },
+  "capabilities": {
+    "liveThumbnail": true,
+    "nowPlaying": true
+  },
+  "settings": [
+    {
+      "key": "channelMapping",
+      "settingTitle": "Channel Mapping",
+      "settingType": "string"
+    }
+  ],
+  "minimumHostVersionCode": 14
+}

@@ -1,0 +1,7 @@
+{
+  "schemaVersion": 1,
+  "description": "The standalone Eclipse Settings app.",
+  "features": [
+    "Android APK; installation and removal affect all Eclipse profiles."
+  ]
+}

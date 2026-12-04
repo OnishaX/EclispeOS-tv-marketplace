@@ -1,0 +1,39 @@
+{
+  "schemaVersion": 1,
+  "id": "eclipse-input-cable-2",
+  "title": "Cable 2",
+  "developer": "Eclipse",
+  "type": "input",
+  "version": "0.2.0",
+  "entryPoint": {
+    "handler": "cable2"
+  },
+  "icons": [
+    {
+      "iconName": "Cable",
+      "path": "icon0.png"
+    }
+  ],
+  "colours": [
+    {
+      "colourName": "Harvest Yellow",
+      "hex": "#AE8D20"
+    }
+  ],
+  "customisation": {
+    "title": true,
+    "colour": true
+  },
+  "capabilities": {
+    "liveThumbnail": true,
+    "nowPlaying": true
+  },
+  "settings": [
+    {
+      "key": "channelMapping",
+      "settingTitle": "Channel Mapping",
+      "settingType": "string"
+    }
+  ],
+  "minimumHostVersionCode": 14
+}

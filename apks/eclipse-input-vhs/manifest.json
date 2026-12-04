@@ -1,0 +1,33 @@
+{
+  "schemaVersion": 1,
+  "developer": "Eclipse",
+  "type": "input",
+  "entryPoint": {
+    "handler": "vhs"
+  },
+  "icons": [
+    {
+      "iconName": "VHS",
+      "path": "icon0.png"
+    }
+  ],
+  "colours": [
+    {
+      "colourName": "Graphite",
+      "hex": "#4A505C"
+    }
+  ],
+  "customisation": {
+    "title": true,
+    "colour": true
+  },
+  "capabilities": {
+    "liveThumbnail": true,
+    "nowPlaying": false
+  },
+  "settings": [],
+  "id": "eclipse-input-vhs",
+  "title": "VHS",
+  "version": "0.2.0",
+  "minimumHostVersionCode": 14
+}

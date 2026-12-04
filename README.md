@@ -3,10 +3,45 @@ Official Marketplace repo for EclipseOS (TV)
 
 ## Catalog and artwork
 
-`repository-v2.json` is the canonical catalog. Each entry identifies a runtime
+`repository-v2.json` is the legacy bundle/plugin catalog. Each entry identifies a runtime
 `bundles/<id>/manifest.json`; its optional `version` enables official in-place
 updates without resetting tile preferences. The legacy `repository.json` and
 old bundle IDs remain available.
+
+### Android APK catalog (Eclipse 1.5.5 / host version 14)
+
+New launchers merge `repository-v3.json` over the legacy catalog at the same
+40-character Git revision. The schema-2 overlay contains six standalone apps and
+forty fixed input slots. Listing metadata and PNG icons live under `apks/<id>/`;
+legacy `bundles/` files and catalogs are unchanged, including compatibility
+profiles published by the profiler.
+
+APK binaries are **GitHub Release assets**, not files committed to Git. Each
+overlay entry declares an allowlisted `packageName`, numeric `versionCode`,
+`minimumHostVersionCode`, official release `url`, exact byte `size` and `sha256`.
+The launcher streams bounded HTTPS downloads, validates size and SHA-256, then
+checks the APK package, version and certificate against its own signing key.
+Both built-in and standalone marketplaces use the same protected Android
+installation/uninstallation broker and normal system confirmation screens.
+APK operations require a signed-in Eclipse profile and affect every Eclipse
+profile on that Android user. Cancelling leaves the installed package unchanged.
+APK removal does not delete launcher-owned mappings or credentials; Android
+may delete the removed app's own data. Old bundle fallbacks are not retired yet.
+Plugins and legacy-only apps retain their bundle install behavior.
+
+Build the signed launcher, six companion modules and `:input-app:assembleRelease`,
+then prepare assets and metadata with Node.js, ImageMagick and Android build tools:
+
+```sh
+node tools/publish-apk-catalog.mjs /path/to/Eclipse RELEASE_TAG /path/to/assets /path/to/build-tools/aapt2
+gh release create RELEASE_TAG /path/to/assets/*.apk --repo OnishaX/EclispeOS-tv-marketplace
+```
+
+Upload and verify all assets **before** committing the generated APK catalog.
+Never replace a release asset referenced by a published catalog; publish a new
+tag and update its checksums instead. The extra launcher APK is a manual host
+update, never an uninstallable marketplace entry. The publisher checks all 46
+APK identities/signatures and the overlay's exact 32 KiB limit.
 
 Eclipse 1.1 resolves the catalog revision through GitHub's small
 `git/ref/heads/main` response, not full commit details and file patches.
@@ -58,11 +93,12 @@ and Compatibility Profiler require Eclipse 1.1 (version code 2) or later.
 Their bundled Kotlin sources are informational/build inputs, not executable
 downloads; installing a catalog entry cannot upgrade the Eclipse host APK.
 Blu-ray, CD, DVD and USB 1–3 require Eclipse 1.2 (version code 3). Player
-tiles map to a TV passthrough input. Cassette, VHS and Vinyl are available as
-tile icons rather than new Marketplace inputs. Each USB tile
-remembers a user-selected drive or folder, since Android TV does not reliably
-associate storage volumes with physical USB ports. USB files open in an
-installed compatible player or viewer.
+tiles map to a TV passthrough input. These are legacy bundle descriptions.
+The APK catalog additionally offers Cassette, VHS and Vinyl apps, four slots
+per input type except VHS/CD/DVD/Blu-ray (one each). USB APKs own their browser
+and lock slots to explicitly assigned physical ports through the launcher's
+read-only topology bridge. USB files open in an installed compatible player
+or viewer.
 
 Uninstalled plugins are offered only in Marketplace. Settings lists connection
 plugins only after installation; media-app listing manifests do not advertise

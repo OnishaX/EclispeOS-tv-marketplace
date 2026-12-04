@@ -1,0 +1,33 @@
+{
+  "schemaVersion": 1,
+  "id": "eclipse-app-settings",
+  "title": "Settings",
+  "developer": "Eclipse",
+  "type": "app",
+  "version": "0.1.0",
+  "entryPoint": {
+    "handler": "settings"
+  },
+  "icons": [
+    {
+      "iconName": "Settings",
+      "path": "icon0.png"
+    }
+  ],
+  "colours": [
+    {
+      "colourName": "Graphite",
+      "hex": "#4A505C"
+    }
+  ],
+  "customisation": {
+    "title": false,
+    "colour": true
+  },
+  "capabilities": {
+    "liveThumbnail": false,
+    "nowPlaying": true
+  },
+  "settings": [],
+  "minimumHostVersionCode": 14
+}

@@ -1,0 +1,33 @@
+{
+  "schemaVersion": 1,
+  "id": "eclipse-app-marketplace",
+  "title": "Marketplace",
+  "developer": "Eclipse",
+  "type": "app",
+  "version": "0.2.0",
+  "entryPoint": {
+    "handler": "marketplace"
+  },
+  "icons": [
+    {
+      "iconName": "Marketplace",
+      "path": "icon0.png"
+    }
+  ],
+  "colours": [
+    {
+      "colourName": "Marketplace Purple",
+      "hex": "#6819A8"
+    }
+  ],
+  "customisation": {
+    "title": false,
+    "colour": true
+  },
+  "capabilities": {
+    "liveThumbnail": false,
+    "nowPlaying": true
+  },
+  "settings": [],
+  "minimumHostVersionCode": 14
+}

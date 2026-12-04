@@ -1,0 +1,14 @@
+{
+  "schemaVersion": 1,
+  "description": "Browse every credited artist, albums and playlists in lists or five-column grids, with circular artist images, live artwork and native music playback.",
+  "features": [
+    "Independent Artists, Albums and Playlists list/five-column grid settings",
+    "Songs always use a list",
+    "Circular artist-primary portraits in grids, lists and details; never album-cover substitutes",
+    "Collaborations appear under every credited artist",
+    "Browse artists, then their albums, then songs",
+    "Square album artwork beside its tracks",
+    "Album-only track numbers and per-song contributing artist credits",
+    "Android APK; installation and removal affect all Eclipse profiles."
+  ]
+}

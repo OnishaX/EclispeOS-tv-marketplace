@@ -1,0 +1,39 @@
+{
+  "schemaVersion": 1,
+  "id": "eclipse-input-antenna-2",
+  "title": "Antenna 2",
+  "developer": "Eclipse",
+  "type": "input",
+  "version": "0.2.0",
+  "entryPoint": {
+    "handler": "antenna2"
+  },
+  "icons": [
+    {
+      "iconName": "Antenna",
+      "path": "icon0.png"
+    }
+  ],
+  "colours": [
+    {
+      "colourName": "Sunflower Yellow",
+      "hex": "#CCAA27"
+    }
+  ],
+  "customisation": {
+    "title": true,
+    "colour": true
+  },
+  "capabilities": {
+    "liveThumbnail": true,
+    "nowPlaying": true
+  },
+  "settings": [
+    {
+      "key": "channelMapping",
+      "settingTitle": "Channel Mapping",
+      "settingType": "string"
+    }
+  ],
+  "minimumHostVersionCode": 14
+}

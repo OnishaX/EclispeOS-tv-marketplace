@@ -1,0 +1,33 @@
+{
+  "schemaVersion": 1,
+  "developer": "Eclipse",
+  "type": "input",
+  "entryPoint": {
+    "handler": "vinyl2"
+  },
+  "icons": [
+    {
+      "iconName": "Vinyl 2",
+      "path": "icon0.png"
+    }
+  ],
+  "colours": [
+    {
+      "colourName": "Graphite",
+      "hex": "#4A505C"
+    }
+  ],
+  "customisation": {
+    "title": true,
+    "colour": true
+  },
+  "capabilities": {
+    "liveThumbnail": true,
+    "nowPlaying": false
+  },
+  "settings": [],
+  "id": "eclipse-input-vinyl-2",
+  "title": "Vinyl 2",
+  "version": "0.2.0",
+  "minimumHostVersionCode": 14
+}

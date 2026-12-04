@@ -1,0 +1,39 @@
+{
+  "schemaVersion": 1,
+  "id": "eclipse-input-component-4",
+  "title": "Component 4",
+  "developer": "Eclipse",
+  "type": "input",
+  "version": "0.2.0",
+  "entryPoint": {
+    "handler": "component4"
+  },
+  "icons": [
+    {
+      "iconName": "Component",
+      "path": "icon0.png"
+    }
+  ],
+  "colours": [
+    {
+      "colourName": "Surf Teal",
+      "hex": "#239B97"
+    }
+  ],
+  "customisation": {
+    "title": true,
+    "colour": true
+  },
+  "capabilities": {
+    "liveThumbnail": true,
+    "nowPlaying": true
+  },
+  "settings": [
+    {
+      "key": "channelMapping",
+      "settingTitle": "Channel Mapping",
+      "settingType": "string"
+    }
+  ],
+  "minimumHostVersionCode": 14
+}

@@ -1,0 +1,33 @@
+{
+  "schemaVersion": 1,
+  "minimumHostVersionCode": 14,
+  "id": "eclipse-input-usb-4",
+  "title": "USB 4",
+  "developer": "Eclipse",
+  "type": "input",
+  "version": "0.2.0",
+  "entryPoint": {
+    "handler": "usb4"
+  },
+  "icons": [
+    {
+      "iconName": "USB",
+      "path": "icon0.png"
+    }
+  ],
+  "colours": [
+    {
+      "colourName": "Surf Teal",
+      "hex": "#239B97"
+    }
+  ],
+  "customisation": {
+    "title": true,
+    "colour": true
+  },
+  "capabilities": {
+    "liveThumbnail": false,
+    "nowPlaying": false
+  },
+  "settings": []
+}

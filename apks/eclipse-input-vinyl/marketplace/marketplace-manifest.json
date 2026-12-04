@@ -1,0 +1,7 @@
+{
+  "schemaVersion": 1,
+  "description": "Install Vinyl 1 as its own Eclipse input app.",
+  "features": [
+    "Android APK; installation and removal affect all Eclipse profiles."
+  ]
+}
