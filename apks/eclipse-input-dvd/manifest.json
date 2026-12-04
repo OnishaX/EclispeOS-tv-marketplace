@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "minimumHostVersionCode": 14,
+  "minimumHostVersionCode": 15,
   "id": "eclipse-input-dvd",
   "title": "DVD",
   "developer": "Eclipse",

@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "minimumHostVersionCode": 14,
+  "minimumHostVersionCode": 15,
   "id": "eclipse-input-cd",
   "title": "CD",
   "developer": "Eclipse",

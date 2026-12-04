@@ -20,8 +20,12 @@ const certificate = apk => {
 };
 const hostApk = resolve(android, 'app/build/outputs/apk/release/app-release.apk');
 const hostCertificate = certificate(hostApk);
+const host = execFileSync(aapt, ['dump', 'badging', hostApk], { encoding: 'utf8' })
+  .match(/^package: name='com\.example\.eclipse' versionCode='(\d+)'/m);
+if (!host || Number(host[1]) < 15) throw new Error('Build Eclipse host version 15 or later first.');
+const hostVersion = Number(host[1]);
 mkdirSync(output, { recursive: true });
-copyFileSync(hostApk, resolve(output, 'eclipse-launcher-v14.apk'));
+copyFileSync(hostApk, resolve(output, `eclipse-launcher-v${hostVersion}.apk`));
 const json = path => JSON.parse(readFileSync(path, 'utf8'));
 const firstExisting = paths => paths.find(existsSync);
 const save = (path, data) => {
@@ -108,7 +112,7 @@ for (const entry of entries) {
   manifest.title = entry.title;
   manifest.type = entry.type;
   manifest.version = version;
-  manifest.minimumHostVersionCode = 14;
+  manifest.minimumHostVersionCode = hostVersion;
   manifest.icons[0].path = 'icon0.png';
   if (entry.handler) manifest.entryPoint.handler = entry.handler;
   save(resolve(target, 'manifest.json'), manifest);
@@ -119,7 +123,7 @@ for (const entry of entries) {
   save(resolve(target, 'marketplace/marketplace-manifest.json'), details);
   catalog.push({ id: entry.id, title: entry.title, type: entry.type,
     featured: entry.type === 'app' || entry.id === 'eclipse-input-hdmi-1', version,
-    apk: { packageName, versionCode: Number(code), minimumHostVersionCode: 14,
+    apk: { packageName, versionCode: Number(code), minimumHostVersionCode: hostVersion,
       url: `https://github.com/OnishaX/EclispeOS-tv-marketplace/releases/download/${tag}/${filename}`,
       sha256, size: bytes.length } });
 }

@@ -8,7 +8,7 @@ Official Marketplace repo for EclipseOS (TV)
 updates without resetting tile preferences. The legacy `repository.json` and
 old bundle IDs remain available.
 
-### Android APK catalog (Eclipse 1.5.5 / host version 14)
+### Android APK catalog (Eclipse 1.5.6 / host version 15)
 
 New launchers merge `repository-v3.json` over the legacy catalog at the same
 40-character Git revision. The schema-2 overlay contains six standalone apps and
@@ -28,6 +28,7 @@ profile on that Android user. Cancelling leaves the installed package unchanged.
 APK removal does not delete launcher-owned mappings or credentials; Android
 may delete the removed app's own data. Old bundle fallbacks are not retired yet.
 Plugins and legacy-only apps retain their bundle install behavior.
+After upgrading Eclipse, use **Refresh catalog** if an older cached revision remains.
 
 Build the signed launcher, six companion modules and `:input-app:assembleRelease`,
 then prepare assets and metadata with Node.js, ImageMagick and Android build tools:
