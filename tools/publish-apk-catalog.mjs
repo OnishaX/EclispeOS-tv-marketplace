@@ -78,9 +78,9 @@ for (const entry of entries) {
   const target = resolve(repo, 'apks', entry.id);
   const sourceManifest = firstExisting([
     resolve(main, 'assets/bundles', entry.id, 'manifest.json'),
-    resolve(repo, 'bundles', entry.id, 'manifest.json'),
+    resolve(target, 'manifest.json'),
     ...(entry.first ? [resolve(main, 'assets/bundles', entry.first, 'manifest.json'),
-      resolve(repo, 'bundles', entry.first, 'manifest.json')] : []),
+      resolve(repo, 'apks', entry.first, 'manifest.json')] : []),
   ]);
   const manifest = sourceManifest ? json(sourceManifest) : {
     schemaVersion: 1, developer: 'Eclipse', type: 'input',
@@ -99,7 +99,7 @@ for (const entry of entries) {
   mkdirSync(target, { recursive: true });
   copyFileSync(apk, resolve(target, 'app.apk'));
   if (sourceIcon.endsWith('.png')) {
-    copyFileSync(sourceIcon, resolve(target, 'icon0.png'));
+    if (sourceIcon !== resolve(target, 'icon0.png')) copyFileSync(sourceIcon, resolve(target, 'icon0.png'));
   } else {
     let xml = readFileSync(sourceIcon, 'utf8');
     const alias = xml.match(/android:drawable="@drawable\/([a-z0-9_]+)"/)?.[1];
@@ -117,10 +117,11 @@ for (const entry of entries) {
   manifest.icons[0].path = 'icon0.png';
   if (entry.handler) manifest.entryPoint.handler = entry.handler;
   save(resolve(target, 'manifest.json'), manifest);
-  const oldDetails = resolve(repo, 'bundles', entry.id, 'marketplace/marketplace-manifest.json');
-  const details = existsSync(oldDetails) ? json(oldDetails) : { schemaVersion: 1,
+  const detailsPath = resolve(target, 'marketplace/marketplace-manifest.json');
+  const details = existsSync(detailsPath) ? json(detailsPath) : { schemaVersion: 1,
     description: entry.type === 'input' ? `Install ${entry.title} as its own Eclipse input app.` : `The standalone Eclipse ${entry.title} app.` };
-  details.features = [...(details.features ?? []).slice(0, 7), 'Android APK; installation and removal affect all Eclipse profiles.'];
+  const apkNotice = 'Android APK; installation and removal affect all Eclipse profiles.';
+  details.features = [...(details.features ?? []).filter(feature => feature !== apkNotice).slice(0, 7), apkNotice];
   save(resolve(target, 'marketplace/marketplace-manifest.json'), details);
   catalog.push({ id: entry.id, title: entry.title, type: entry.type,
     featured: entry.type === 'app' || entry.id === 'eclipse-input-hdmi-1', version,
@@ -132,4 +133,4 @@ if (catalog.length !== 46 || new Set(catalog.map(it => it.apk.packageName)).size
 const text = JSON.stringify({ schemaVersion: 2, bundles: catalog }) + '\n';
 if (Buffer.byteLength(text) > 32 * 1024) throw new Error('APK catalog exceeds the launcher download limit.');
 writeFileSync(resolve(repo, 'repository-v3.json'), text);
-console.log(`Prepared ${catalog.length} APKs; catalog is ${Buffer.byteLength(text)} bytes. Legacy catalogs and bundles were not changed.`);
+console.log(`Prepared ${catalog.length} APKs; catalog is ${Buffer.byteLength(text)} bytes. Active non-APK bundles were not changed.`);

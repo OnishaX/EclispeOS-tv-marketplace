@@ -3,14 +3,14 @@ Official Marketplace repo for EclipseOS (TV)
 
 ## Catalog and artwork
 
-`repository-v2.json` is the legacy bundle/plugin catalog. Each entry identifies a runtime
+`repository-v2.json` is the active non-APK bundle/plugin catalog. Each entry identifies a runtime
 `bundles/<id>/manifest.json`; its optional `version` enables official in-place
-updates without resetting tile preferences. The legacy `repository.json` and
-old bundle IDs remain available.
+updates without resetting tile preferences. The obsolete `repository.json` and
+old-ID/APK-replaced bundle folders have been removed.
 
 ### Android APK catalog (Eclipse 1.5.6 / host version 15)
 
-New launchers merge `repository-v3.json` over the legacy catalog at the same
+Launchers merge `repository-v3.json` with the non-APK catalog at the same
 40-character Git revision. The schema-2 overlay contains six standalone apps and
 forty fixed input slots. Each APK lives alongside its listing manifest and icon:
 
@@ -24,9 +24,8 @@ apks/<id>/
 
 `repository-v3.json` records each APK's package, version, byte size and SHA-256.
 The `app.apk` file is identical to its corresponding GitHub Release asset.
-Use these folders for standalone apps and inputs;
-legacy `bundles/` files and catalogs are unchanged, including compatibility
-profiles published by the profiler.
+Use these folders for standalone apps and inputs. Only active non-APK features
+remain under `bundles/`, including compatibility profiles published by the profiler.
 
 APK binaries are also retained as **GitHub Release assets**. Existing installers
 continue downloading those assets, so this layout change needs no launcher update. Each
@@ -40,16 +39,17 @@ APK operations require a signed-in Eclipse profile and affect every Eclipse
 profile on that Android user. Cancelling leaves the installed package unchanged.
 APK removal does not delete launcher-owned mappings or credentials; Android
 may delete the removed app's own data. Old bundle fallbacks are not retired yet.
-Plugins and legacy-only apps retain their bundle install behavior.
+Plugins and apps without APK replacements retain their bundle install behavior.
 After upgrading Eclipse, use **Refresh catalog** if an older cached revision remains.
 
-### Why the bundles remain
+### Remaining bundles
 
-All 40 `bundles/` folders are still referenced by `repository.json` or
-`repository-v2.json`. Current launchers merge the latter for connection plugins,
-TV compatibility profiles and legacy-only apps; older launchers also use its
-app/input bundles. An APK counterpart does not make its legacy folder unused.
-Do not delete those folders or catalogs until their consumers are migrated.
+The 32 obsolete bundle folders are retired rather than kept for older clients.
+The eight remaining folders are still used by the current launcher: AirPlay,
+Google Cast, Jellyfin, Navidrome and four TV compatibility profiles.
+`repository-v2.json` lists only these eight features; none duplicate APK entries.
+The publishing tools do not recreate retired bundles. This removes marketplace
+copies, not the launcher's separately packaged built-in fallback code.
 
 ### Publishing APKs
 
@@ -112,14 +112,11 @@ node tools/update-icons.mjs /path/to/Logos /path/to/Eclipse /path/to/compatibili
 node tools/sync-native-bundles.mjs /path/to/Eclipse
 ```
 
-The converter preserves aspect ratios and bumps existing artwork versions only
-when their image changes. Native Music, Movies, Shows, Jellyfin, Navidrome
-and Compatibility Profiler require Eclipse 1.1 (version code 2) or later.
-Their bundled Kotlin sources are informational/build inputs, not executable
-downloads; installing a catalog entry cannot upgrade the Eclipse host APK.
-Blu-ray, CD, DVD and USB 1–3 require Eclipse 1.2 (version code 3). Player
-tiles map to a TV passthrough input. These are legacy bundle descriptions.
-The APK catalog additionally offers Cassette, VHS and Vinyl apps, four slots
+The converter preserves aspect ratios and bumps active bundle artwork versions only
+when their image changes. APK-backed app/input artwork is updated in the Android
+sources and published through the APK tool, not recreated as a bundle.
+Installing a non-APK listing cannot upgrade the Eclipse host APK.
+The APK catalog offers Cassette, VHS and Vinyl apps, four slots
 per input type except VHS/CD/DVD/Blu-ray (one each). USB APKs own their browser
 and lock slots to explicitly assigned physical ports through the launcher's
 read-only topology bridge. USB files open in an installed compatible player

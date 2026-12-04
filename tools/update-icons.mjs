@@ -33,6 +33,7 @@ const save = (path, data) => {
   return true;
 };
 const json = path => JSON.parse(readFileSync(path, 'utf8'));
+const apkIds = new Set(json(resolve(repo, 'repository-v3.json')).bundles.map(entry => entry.id));
 const bump = manifest => {
   const parts = (manifest.version ?? '0.0').split('.').map(Number);
   if (parts.some(n => !Number.isInteger(n) || n < 0)) throw new Error('Unsupported bundle version');
@@ -71,8 +72,7 @@ for (const [file, targets, core] of entries) {
         save(local, JSON.stringify(manifest) + '\n');
       }
     }
-    // Settings is built into the host, never a downloadable Marketplace bundle.
-    if (id === 'eclipse-app-settings') continue;
+    if (apkIds.has(id)) continue;
     const canonical = resolve(repo, 'bundles', id);
     if (!existsSync(resolve(canonical, 'manifest.json'))) {
       if (!existsSync(local)) throw new Error(`Missing manifest for ${id}`);
@@ -81,24 +81,16 @@ for (const [file, targets, core] of entries) {
       manifest.icons[0].path = 'icon0.png';
       save(resolve(canonical, 'manifest.json'), JSON.stringify(manifest, null, 2) + '\n');
     }
-    const candidates = [canonical];
-    const legacy = id === 'eclipse-plugin-compatibility-tv-jvc-g24' ? 'eclipse-tv-jvc-g24' :
-      id.replace('eclipse-input-', 'eclipse-').replace('eclipse-app-', 'eclipse-').replace(/hdmi-(\d+)$/, 'hdmi$1');
-    if (legacy !== id && existsSync(resolve(repo, 'bundles', legacy, 'manifest.json'))) {
-      candidates.push(resolve(repo, 'bundles', legacy));
+    const manifestPath = resolve(canonical, 'manifest.json');
+    const manifest = json(manifestPath);
+    const image = resolve(canonical, manifest.icons[0].path);
+    const before = existsSync(image) ? readFileSync(image) : null;
+    execFileSync('magick', ['-background', 'none', source, '-resize', '512x512', '-gravity', 'center',
+      '-extent', '512x512', '-strip', `PNG32:${image}`]);
+    if (before && !before.equals(readFileSync(image))) {
+      bump(manifest);
+      save(manifestPath, JSON.stringify(manifest, null, 2) + '\n');
     }
-    for (const folder of candidates) {
-      const manifestPath = resolve(folder, 'manifest.json');
-      const manifest = json(manifestPath);
-      const image = resolve(folder, manifest.icons[0].path);
-      const before = existsSync(image) ? readFileSync(image) : null;
-      execFileSync('magick', ['-background', 'none', source, '-resize', '512x512', '-gravity', 'center',
-        '-extent', '512x512', '-strip', `PNG32:${image}`]);
-      if (before && !before.equals(readFileSync(image))) {
-        bump(manifest);
-        save(manifestPath, JSON.stringify(manifest, null, 2) + '\n');
-      }
-      copyFileSync(source, resolve(folder, 'artwork.svg'));
-    }
+    copyFileSync(source, resolve(canonical, 'artwork.svg'));
   }
 }

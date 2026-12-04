@@ -2,90 +2,6 @@
   "schemaVersion": 1,
   "bundles": [
     {
-      "id": "eclipse-input-hdmi-1",
-      "title": "HDMI 1",
-      "type": "input",
-      "featured": true,
-      "version": "0.3"
-    },
-    {
-      "id": "eclipse-input-hdmi-2",
-      "title": "HDMI 2",
-      "type": "input",
-      "featured": false,
-      "version": "0.3"
-    },
-    {
-      "id": "eclipse-input-hdmi-3",
-      "title": "HDMI 3",
-      "type": "input",
-      "featured": false,
-      "version": "0.3"
-    },
-    {
-      "id": "eclipse-input-composite",
-      "title": "Composite 1",
-      "type": "input",
-      "featured": false,
-      "version": "0.3"
-    },
-    {
-      "id": "eclipse-input-composite-2",
-      "title": "Composite 2",
-      "type": "input",
-      "featured": false,
-      "version": "0.2"
-    },
-    {
-      "id": "eclipse-input-composite-3",
-      "title": "Composite 3",
-      "type": "input",
-      "featured": false,
-      "version": "0.2"
-    },
-    {
-      "id": "eclipse-input-component-1",
-      "title": "Component 1",
-      "type": "input",
-      "featured": false,
-      "version": "0.2"
-    },
-    {
-      "id": "eclipse-input-component-2",
-      "title": "Component 2",
-      "type": "input",
-      "featured": false,
-      "version": "0.2"
-    },
-    {
-      "id": "eclipse-input-component-3",
-      "title": "Component 3",
-      "type": "input",
-      "featured": false,
-      "version": "0.2"
-    },
-    {
-      "id": "eclipse-input-antenna",
-      "title": "Antenna",
-      "type": "input",
-      "featured": false,
-      "version": "0.3"
-    },
-    {
-      "id": "eclipse-input-cable",
-      "title": "Cable",
-      "type": "input",
-      "featured": false,
-      "version": "0.3"
-    },
-    {
-      "id": "eclipse-input-satellite",
-      "title": "Satellite",
-      "type": "input",
-      "featured": false,
-      "version": "0.3"
-    },
-    {
       "id": "eclipse-app-airplay",
       "title": "AirPlay",
       "type": "app",
@@ -111,27 +27,6 @@
       "version": "0.5"
     },
     {
-      "id": "eclipse-app-music",
-      "title": "Music",
-      "type": "app",
-      "featured": true,
-      "version": "0.7"
-    },
-    {
-      "id": "eclipse-app-movies",
-      "title": "Movies",
-      "type": "app",
-      "featured": true,
-      "version": "0.7"
-    },
-    {
-      "id": "eclipse-app-tv-shows",
-      "title": "Shows",
-      "type": "app",
-      "featured": true,
-      "version": "0.9"
-    },
-    {
       "id": "eclipse-plugin-connection-jellyfin",
       "title": "Jellyfin",
       "type": "plugin",
@@ -146,13 +41,6 @@
       "version": "0.2"
     },
     {
-      "id": "eclipse-app-compatibility-profiler",
-      "title": "Compatibility Profiler",
-      "type": "app",
-      "featured": true,
-      "version": "0.3"
-    },
-    {
       "id": "eclipse-plugin-compatibility-tv-sdk-google-atv64-a-c8d40ee6",
       "title": "sdk_google_atv64_arm64 Compatibility",
       "type": "plugin",
@@ -162,48 +50,6 @@
         "sdk": 31
       },
       "version": "0.2"
-    },
-    {
-      "id": "eclipse-input-bluray",
-      "title": "Blu-ray",
-      "type": "input",
-      "featured": false,
-      "version": "0.1"
-    },
-    {
-      "id": "eclipse-input-cd",
-      "title": "CD",
-      "type": "input",
-      "featured": false,
-      "version": "0.1"
-    },
-    {
-      "id": "eclipse-input-dvd",
-      "title": "DVD",
-      "type": "input",
-      "featured": false,
-      "version": "0.1"
-    },
-    {
-      "id": "eclipse-input-usb-1",
-      "title": "USB 1",
-      "type": "input",
-      "featured": false,
-      "version": "0.1"
-    },
-    {
-      "id": "eclipse-input-usb-2",
-      "title": "USB 2",
-      "type": "input",
-      "featured": false,
-      "version": "0.1"
-    },
-    {
-      "id": "eclipse-input-usb-3",
-      "title": "USB 3",
-      "type": "input",
-      "featured": false,
-      "version": "0.1"
     },
     {
       "id": "eclipse-plugin-compatibility-tv-jvc-4k-smart-tv-nz-4f419320",
