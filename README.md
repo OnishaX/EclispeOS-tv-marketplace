@@ -1,6 +1,13 @@
 # EclispeOS-tv-marketplace
 Official Marketplace repo for EclipseOS (TV)
 
+## Eclipse 1.6.2
+
+Update the [Eclipse 1.6.2 launcher](https://github.com/OnishaX/Eclipse-TV/releases/tag/v1.6.2)
+first, then refresh this catalog and update Settings and Marketplace (version codes 4 and 8).
+They now declare visibility of the launcher package, fixing "Unknown authority" and
+"matching signatures" errors on Android 11+. The other apps are unchanged.
+
 ## Eclipse 1.6
 
 Update the [Eclipse launcher](https://github.com/OnishaX/Eclipse-TV/releases/tag/v1.6)
