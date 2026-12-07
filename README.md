@@ -1,6 +1,13 @@
 # EclispeOS-tv-marketplace
 Official Marketplace repo for EclipseOS (TV)
 
+## Eclipse 1.6.3
+
+Update the [Eclipse 1.6.3 launcher](https://github.com/OnishaX/Eclipse-TV/releases/tag/v1.6.3)
+first, then refresh this catalog and update Settings, Marketplace and the four USB
+browsers. Back no longer returns Home from their top level; use the Home button.
+The other apps are unchanged.
+
 ## Eclipse 1.6.2
 
 Update the [Eclipse 1.6.2 launcher](https://github.com/OnishaX/Eclipse-TV/releases/tag/v1.6.2)
