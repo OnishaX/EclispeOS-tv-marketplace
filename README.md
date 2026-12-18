@@ -1,6 +1,10 @@
 # EclispeOS-tv-marketplace
 Official Marketplace repo for EclipseOS (TV)
 
+## Eclipse 1.6.4
+
+Update the Eclipse 1.6.4 launcher first, then refresh this catalog and update your apps.
+
 ## Eclipse 1.6.3
 
 Update the [Eclipse 1.6.3 launcher](https://github.com/OnishaX/Eclipse-TV/releases/tag/v1.6.3)
