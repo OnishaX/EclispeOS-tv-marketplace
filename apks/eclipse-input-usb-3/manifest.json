@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "minimumHostVersionCode": 164,
+  "minimumHostVersionCode": 165,
   "id": "eclipse-input-usb-3",
   "title": "USB 3",
   "developer": "Eclipse",

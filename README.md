@@ -1,6 +1,10 @@
 # EclispeOS-tv-marketplace
 Official Marketplace repo for EclipseOS (TV)
 
+## Eclipse 1.6.5.1
+
+Music updated. Update the launcher first, then refresh the catalog.
+
 ## Eclipse 1.6.5
 
 Music updated. Update the launcher first, then refresh the catalog.
